@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Health Access — Kalanki, Sitapaila &amp; Bafal</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="top-utility-bar">
+        <button type="button" id="themeToggle" class="btn btn-secondary" aria-pressed="false">
+          Dark Mode
+        </button>
+      </div>
+      <div class="header-inner">
+        <div class="brand-block">
+          <span class="badge">Good Health &amp; Well-Being</span>
+          <h1>ANYWAY Health Directory</h1>
+          <p class="subtitle">Local clinics, pharmacies, and health posts with verified hours, service types, and consultation fees.</p>
+        </div>
+        <nav aria-label="Primary navigation" class="main-nav">
+          <a href="#problem">Local Problem</a>
+          <a href="#directory">Directory</a>
+          <a href="#report-form">Report / Update</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <section id="problem" class="card-panel problem-section" aria-labelledby="problem-heading">
+      <h2 id="problem-heading">Why Local Health Access Matters Here</h2>
+      <p>
+        Residents travelling along the Kalanki highway corridor, uphill toward Sitapaila, or around Bafal often face
+        unclear evening hours, varying consultation fees, and uncertainty about whether a clinic or pharmacy is open
+        on weekends. This page helps neighbours compare nearby options quickly before making a trip.
+      </p>
+      <p class="stat-note">
+        <strong>Context Figure:</strong> According to Nepal's Ministry of Health and Population (MoHP) National Health
+        Accounts, out-of-pocket spending accounts for roughly half of current health expenditure nationwide, making
+        transparent fee and access information practical for households.
+      </p>
+    </section>
+
+    <section id="directory" aria-labelledby="directory-heading">
+      <div class="section-head">
+        <h2 id="directory-heading">Local Facilities Directory</h2>
+        <button type="button" id="shareFilterBtn" class="btn btn-secondary">Copy Filter Link</button>
+      </div>
+
+      <div class="controls-panel" role="region" aria-label="Search, filter, and sort facilities">
+        <div class="control-group">
+          <label for="searchInput">Search by name or area</label>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="e.g., Kalanki, Sitapaila, Bafal, 24 Hours"
+          >
+        </div>
+
+        <div class="control-group">
+          <label for="categorySelect">Facility type</label>
+          <select id="categorySelect">
+            <option value="all">All Types</option>
+            <option value="Health Post">Health Post</option>
+            <option value="Pharmacy">Pharmacy</option>
+            <option value="Clinic">Clinic</option>
+            <option value="Hospital">Hospital</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="sortSelect">Sort by fee (NPR)</label>
+          <select id="sortSelect">
+            <option value="default">Default Order</option>
+            <option value="fee-asc">Lowest Fee First</option>
+            <option value="fee-desc">Highest Fee First</option>
+          </select>
+        </div>
+      </div>
+
+      <section id="summaryPanel" class="summary-panel" aria-live="polite" aria-label="Directory summary">
+        <h3 class="sr-only">Summary Statistics</h3>
+        <div class="summary-grid" id="summaryMetrics"></div>
+        <div class="chart-box">
+          <h4>Average Fee by Facility Type (NPR)</h4>
+          <div id="feeChart" class="bar-chart"></div>
+        </div>
+      </section>
+
+      <p id="statusMessage" class="status-message" role="status" aria-live="polite"></p>
+      <div id="cardsGrid" class="cards-grid" aria-live="polite"></div>
+    </section>
+
+    <section id="report-form" class="card-panel form-section" aria-labelledby="form-heading">
+      <h2 id="form-heading">Report a New Facility or Update</h2>
+      <p class="form-intro">
+        Visited a clinic, pharmacy, or health post in Kalanki, Sitapaila, or Bafal? Add it to your local list below
+        (saved in your browser via <code>localStorage</code>).
+      </p>
+
+      <form id="facilityForm" novalidate>
+        <div class="form-grid">
+          <div class="field-box">
+            <label for="facName">Facility Name <span aria-hidden="true">*</span></label>
+            <input type="text" id="facName" name="facName" placeholder="e.g., Sitapaila Community Clinic">
+            <span class="error-text" id="err-name"></span>
+          </div>
+
+          <div class="field-box">
+            <label for="facArea">Area / Ward <span aria-hidden="true">*</span></label>
+            <input type="text" id="facArea" name="facArea" placeholder="e.g., Sitapaila Chowk, Ward 4">
+            <span class="error-text" id="err-area"></span>
+          </div>
+
+          <div class="field-box">
+            <label for="facType">Category <span aria-hidden="true">*</span></label>
+            <select id="facType" name="facType">
+              <option value="">Select type</option>
+              <option value="Health Post">Health Post</option>
+              <option value="Pharmacy">Pharmacy</option>
+              <option value="Clinic">Clinic</option>
+              <option value="Hospital">Hospital</option>
+            </select>
+            <span class="error-text" id="err-type"></span>
+          </div>
+
+          <div class="field-box">
+            <label for="facHours">Opening Hours <span aria-hidden="true">*</span></label>
+            <input type="text" id="facHours" name="facHours" placeholder="e.g., 7:00 AM - 7:00 PM">
+            <span class="error-text" id="err-hours"></span>
+          </div>
+
+          <div class="field-box">
+            <label for="facFee">Consultation / Service Fee (NPR) <span aria-hidden="true">*</span></label>
+            <input type="number" id="facFee" name="facFee" min="0" step="10" placeholder="e.g., 0 or 300">
+            <span class="error-text" id="err-fee"></span>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Add Facility</button>
+          <button type="button" id="resetSavedBtn" class="btn btn-secondary">Reset Saved Additions</button>
+        </div>
+        <p id="formFeedback" class="form-feedback" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+ <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="disclaimer">
+        <strong>Disclaimer:</strong> Opening hours, services, and consultation fees in this directory are collected
+        for community reference and may change without notice. Always confirm
+        directly with the facility or emergency services before visiting, and do not use this site for medical
+        diagnosis or emergencies.
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
