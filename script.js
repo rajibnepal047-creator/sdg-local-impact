@@ -47,7 +47,7 @@ const FALLBACK_RECORDS = [
     ward: "Bafal Marg, Kathmandu Ward 13",
     type: "Clinic",
     openHours: "8:00 AM - 7:30 PM (Daily)",
-    feeRs: 350,
+    feeRs: 360,
     lastChecked: "2026-12-11"
   },
   {
