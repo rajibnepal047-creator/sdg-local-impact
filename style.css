@@ -488,7 +488,7 @@ select {
   margin-bottom: 0.5rem;
 }
 .disclaimer {
-  margin: 0;
+  margin: 1;
   color: var(--text-muted);
   font-size: 0.9rem;
 }

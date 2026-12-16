@@ -10,7 +10,7 @@ const FALLBACK_RECORDS = [
     name: "Kalanki Urban Health Clinic",
     ward: "Kalanki Chowk, Kathmandu Ward 14",
     type: "Health Post",
-    openHours: "10:00 AM - 5:00 PM (Sun-Fri)",
+    openHours: "10:00 AM - 6:00 PM (Sun-Fri)",
     feeRs: 0,
     lastChecked: "2026-12-10"
   },
