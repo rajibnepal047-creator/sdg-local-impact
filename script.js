@@ -35,7 +35,7 @@ const FALLBACK_RECORDS = [
   {
     id: "ksb-04",
     name: "Kalanki Highway Polyclinic",
-    ward: "Kalanki Underpass, Kathmandu Ward 14",
+    ward: "Kalanki, Kathmandu Ward 14",
     type: "Clinic",
     openHours: "7:00 AM - 8:00 PM (Daily)",
     feeRs: 400,
